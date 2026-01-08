@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>TOGG T10X – Die Evolution der Mobilität</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Erleben Sie den TOGG T10X: Ein intelligentes Device, das Design, Technologie und nachhaltigen Luxus vereint.">
+
+  <style>
+    /* --- Değişkenler ve Temel Ayarlar --- */
+    :root {
+      --bg-dark: #0f1113;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --bg-light: #f4f5f6;
+      --text-main: #ffffff;
+      --text-muted: #c0c3c7;
+      --accent-blue: #00bcf2;
+      --accent-border: rgba(255, 255, 255, 0.1);
+      --font-stack: "Inter", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-stack);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* --- Üst Menü --- */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 17, 19, 0.9);
+      backdrop-filter: blur(15px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--accent-border);
+    }
+
+    .brand img { height: 28px; width: auto; }
+
+    nav { display: flex; gap: 35px; }
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.6;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover, nav a.active {
+      opacity: 1;
+      color: var(--accent-blue);
+    }
+
+    /* --- Hero Alanı --- */
+    .hero {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.7); 
+      transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: -1;
+    }
+
+    .hero-content {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 0 60px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1000px;
+      align-items: center;
+    }
+
+    /* Stilistik Arka Plan Eklendi */
+    .hero-text-box {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 40px;
+      border-radius: 8px;
+      backdrop-filter: blur(8px);
+      border-left: 4px solid var(--accent-blue);
+    }
+
+    h1 {
+      font-size: 4.5rem;
+      margin: 0;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -2px;
+    }
+
+    .claim {
+      font-size: 1.5rem;
+      color: var(--accent-blue);
+      margin: 20px 0;
+      font-weight: 300;
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      max-width: 500px;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+    }
+
+    .controls-panel {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--accent-border);
+      padding: 30px;
+      border-radius: 2px;
+      backdrop-filter: blur(20px);
+    }
+
+    .color-name {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-blue);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .color-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .color-btn {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: transform 0.3s ease, border 0.3s ease;
+    }
+
+    .color-btn:hover { transform: scale(1.05); }
+    .color-btn.active { border: 2px solid var(--accent-blue); }
+
+    .stats-bar {
+      display: flex;
+      gap: 50px;
+      margin-top: 40px;
+    }
+
+    .stat-item strong { display: block; font-size: 1.8rem; font-weight: 600; }
+    .stat-item span { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; }
+
+    /* --- Bölüm Stilleri --- */
+    section { padding: 120px 0; background: var(--bg-dark); }
+    .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 60px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+    }
+
+    .card {
+      padding: 40px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+      border: 1px solid var(--accent-border);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover { border-color: var(--accent-blue); transform: translateY(-5px); }
+    .card h3 { font-size: 1.4rem; margin-top: 0; color: #fff; margin-bottom: 15px; }
+    .card p { color: var(--text-muted); font-size: 1rem; line-height: 1.7; }
+
+    .image-break { width: 100%; height: 60vh; overflow: hidden; }
+    .image-break img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* --- AI Chat --- */
+    .chat-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #161a1d;
+      border: 1px solid var(--accent-border);
+      padding: 40px;
+    }
+
+    .chat-messages { height: 350px; overflow-y: auto; margin-bottom: 30px; padding-right: 10px; }
+    .message { padding: 15px 20px; border-radius: 4px; margin-bottom: 15px; font-size: 0.95rem; line-height: 1.5; }
+    .message.ai { background: rgba(0, 188, 242, 0.1); border-left: 3px solid var(--accent-blue); align-self: flex-start; }
+    .message.user { background: rgba(255, 255, 255, 0.05); align-self: flex-end; text-align: right; }
+
+    .input-area { display: flex; gap: 15px; }
+    .chat-input { flex: 1; background: #000; border: 1px solid #333; padding: 15px; color: #fff; outline: none; }
+    .chat-input:focus { border-color: var(--accent-blue); }
+    .send-btn { background: var(--accent-blue); color: #000; border: none; padding: 0 30px; font-weight: 700; cursor: pointer; text-transform: uppercase; }
+
+    footer { padding: 80px 40px; border-top: 1px solid #222; text-align: center; color: #444; font-size: 0.9rem; }
+
+    @media (max-width: 1024px) {
+      h1 { font-size: 3rem; }
+      .hero-content { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="#" class="brand">
+    <img src="images/togg-logo.svg" alt="TOGG" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Togg_Logo.svg/1200px-Togg_Logo.svg.png'">
+  </a>
+  <nav>
+    <a href="#modell" class="active">Der T10X</a>
+    <a href="#vision">Marktvision</a>
+    <a href="#sicherheit">Sicherheit</a>
+    <a href="#technik">Innovation</a>
+    <a href="#ai-expert">Concierge AI</a>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<div class="hero" id="modell">
+  <img src="images/hero.png" alt="TOGG T10X Dynamic View" class="hero-bg" id="hero-img" onerror="this.src='https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=2070&auto=format&fit=crop'">
+  
+  <div class="hero-content">
+    <div class="hero-text-box">
+      <h1>Mehr als ein Auto. <br>Ihr smarter Begleiter.</h1>
+      <div class="claim">Willkommen in der Ära der nutzerzentrierten Mobilität.</div>
+      <p class="hero-description">Der TOGG T10X definiert das SUV-Segment neu. Deutsche Präzision trifft auf mediterrane Inspiration – entwickelt für eine vernetzte Welt, in der Mobilität keine Grenzen kennt.</p>
+      
+      <div class="stats-bar">
+        <div class="stat-item"><strong>523 KM</strong><span>Reichweite</span></div>
+        <div class="stat-item"><strong>28 MIN</strong><span>10% auf 80% Charge</span></div>
+        <div class="stat-item"><strong>V2L</strong><span>Energy Share</span></div>
+      </div>
+    </div>
+    
+    <div class="controls-panel">
+      <span class="color-name" id="current-color-name">Gemlik Blau</span>
+      <div class="color-options">
+        <div class="color-btn" style="background:#b91c1c" onclick="changeColor(this, 'Anadolu Rot')" data-image="images/hero-red.png" data-fallback="https://images.unsplash.com/photo-1541443131876-44b03de101c5?q=80&w=2070"></div>
+        <div class="color-btn active" style="background:#1e3a8a" onclick="changeColor(this, 'Gemlik Blau')" data-image="images/hero-blue.webp" data-fallback="https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=2070"></div>
+        <div class="color-btn" style="background:#111827" onclick="changeColor(this, 'Oltu Schwarz')" data-image="images/hero-black.png" data-fallback="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2070"></div>
+        <div class="color-btn" style="background:#4b5563" onclick="changeColor(this, 'Kula Grau')" data-image="images/hero-grey.png" data-fallback="https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=2070"></div>
+        <div class="color-btn" style="background:#d4bc9e" onclick="changeColor(this, 'Kappadokien Beige')" data-image="images/hero-beige.png" data-fallback="https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=2070"></div>
+        <div class="color-btn" style="background:#f9fafb" onclick="changeColor(this, 'Pamukkale Weiß')" data-image="images/hero-white.png" data-fallback="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?q=80&w=2070"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Marktvision -->
+<section id="vision">
+  <div class="section-inner">
+    <h2>Maßgeschneidert für Europa</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Technologische Souveränität</h3>
+        <p>In einem Markt, der von Innovation getrieben wird, setzt der T10X neue Impulse. Er erfüllt die strengen Erwartungen deutscher Autofahrer an Qualität und Konnektivität.</p>
+      </div>
+      <div class="card">
+        <h3>Nachhaltigkeit neu gedacht</h3>
+        <p>CO2-neutrale Mobilität ohne Kompromisse. Der T10X ist das Ergebnis einer Kreislaufwirtschaft-Philosophie, die weit über den Auspuff hinausgeht.</p>
+      </div>
+      <div class="card">
+        <h3>Nahtlose Integration</h3>
+        <p>Ihr digitales Leben endet nicht an der Autotür. Durch das Trumore-Ecosystem wird Ihr Fahrzeug zur Erweiterung Ihres Smartphones und Zuhauses.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="image-break">
+  <img src="images/exterior-side.jpg" alt="Exterieur Details">
+</div>
+
+<!-- Sicherheit Section -->
+<section id="sicherheit">
+  <div class="section-inner">
+    <h2>Ihre Sicherheit ist unser Standard</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Intelligente Assistenz</h3>
+        <p>Mit dem "Rush Hour Pilot" und autonomem Fahren auf Level 2+ entlastet Sie der T10X genau dann, wenn Sie es am meisten brauchen.</p>
+      </div>
+      <div class="card">
+        <h3>Maximaler Schutz</h3>
+        <p>7 Airbags und eine ultra-hochfeste Stahlstruktur sorgen für ein Sicherheitsniveau, das keine Fragen offen lässt – Bestnoten im Visier.</p>
+      </div>
+      <div class="card">
+        <h3>Vorausschauendes Handeln</h3>
+        <p>KI-basierte Notbremssysteme und 360-Grad-Umfeldüberwachung erkennen Gefahren, bevor sie entstehen. Für ein beruhigendes Gefühl bei jeder Fahrt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Yeni Geçiş Görseli (Sicherheit ve Technik Arası) -->
+<div class="image-break">
+  <img src="images/interior-dashboard.webp" alt="[İleri Teknoloji ve Güvenlik Detayı]">
+</div>
+
+<!-- Innovation -->
+<section id="technik">
+  <div class="section-inner">
+    <h2>Pioniergeist in jedem Detail</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Leistung ohne Ende</h3>
+        <p>Bis zu 435 PS (Dual Motor) katapultieren Sie in die Zukunft. Dynamik, die man spürt, und eine Laufruhe, die man genießen muss.</p>
+      </div>
+      <div class="card">
+        <h3>Laden im Vorbeigehen</h3>
+        <p>Dank modernster Batterietechnologie laden Sie genug Energie für 400 km in weniger als einer Mittagspause. Zeit ist Ihr kostbarstes Gut.</p>
+      </div>
+      <div class="card">
+        <h3>Smart Energy</h3>
+        <p>Nutzen Sie Ihren T10X als Powerbank (V2L). Ob E-Bike oder Kaffeemaschine – Ihr Auto versorgt Ihre Abenteuer mit Energie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI Concierge -->
+<section id="ai-expert">
+  <div class="section-inner">
+    <h2>T10X Digital Concierge ✨</h2>
+    <div class="chat-container">
+      <div class="chat-header">
+        <h3 style="margin:0;">Lernen Sie Ihren T10X kennen</h3>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="message ai">Guten Tag. Ich bin Ihr digitaler Experte für den T10X. Wie kann ich Ihre Fahrt heute bereichern?</div>
+      </div>
+      <div class="input-area">
+        <input type="text" id="user-input" class="chat-input" placeholder="Fragen zu Technik, Laden oder Design...">
+        <button id="send-btn" class="send-btn">Senden</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Tuna Eskan Aytaç 2200514049</p>
+  <p>Otomotiv Çevirisi</p>
+</footer>
+
+<script>
+  function changeColor(btn, name) {
+    const img = document.getElementById('hero-img');
+    const nameLabel = document.getElementById('current-color-name');
+    
+    document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    
+    nameLabel.textContent = name;
+    
+    const newPath = btn.getAttribute('data-image');
+    const fallback = btn.getAttribute('data-fallback');
+    
+    img.style.opacity = 0;
+    setTimeout(() => {
+      img.src = newPath;
+      img.onerror = () => { img.src = fallback; img.onerror = null; };
+      img.style.opacity = 1;
+    }, 300);
+  }
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    document.querySelectorAll('section, .hero').forEach(section => {
+      if (pageYOffset >= (section.offsetTop - 150)) {
+        current = section.getAttribute('id');
+      }
+    });
+    document.querySelectorAll('header nav a').forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href').includes(current)) link.classList.add('active');
+    });
+  });
+</script>
+
+<script type="module">
+  import { GoogleGenerativeAI } from "https://esm.run/@google/generative-ai";
+  const chatMessages = document.getElementById('chat-messages');
+  const userInput = document.getElementById('user-input');
+  const sendBtn = document.getElementById('send-btn');
+  const apiKey = ""; 
+  let genAI = null, model = null;
+
+  try {
+    genAI = new GoogleGenerativeAI(apiKey);
+    model = genAI.getGenerativeModel({ 
+      model: "gemini-2.5-flash-preview-09-2025",
+      systemInstruction: "Du bist ein erstklassiger Verkaufsberater für den TOGG T10X in Deutschland. Deine Sprache ist elegant, professionell und technisch fundiert. Du betonst Sicherheit, Konnektivität und das einzigartige Design. Antworte immer auf Deutsch."
+    });
+  } catch (e) { console.error(e); }
+
+  async function handleChat() {
+    const text = userInput.value.trim();
+    if (!text || !model) return;
+    userInput.value = '';
+    
+    const userMsg = document.createElement('div');
+    userMsg.className = 'message user';
+    userMsg.textContent = text;
+    chatMessages.appendChild(userMsg);
+    
+    try {
+      const result = await model.generateContent(text);
+      const aiMsg = document.createElement('div');
+      aiMsg.className = 'message ai';
+      aiMsg.textContent = result.response.text();
+      chatMessages.appendChild(aiMsg);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    } catch (err) { console.error(err); }
+  }
+
+  sendBtn.addEventListener('click', handleChat);
+  userInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleChat(); });
+</script>
+
+</body>
+</html>
